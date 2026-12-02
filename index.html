@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Mes vlogs</title><link rel="stylesheet" href="/style.css"></head><body><main id="app"></main>
+<title>MES VLOGGS</title><link rel="stylesheet" href="/style.css"></head><body><main id="app"></main>
 <script>
 const app=document.getElementById('app');
 const h=(t,p,...k)=>{const e=document.createElement(t);for(const a in p||{})a.startsWith('on')?e.addEventListener(a.slice(2),p[a]):e[a]=p[a];k.flat().forEach(x=>e.append(x));return e};
@@ -7,9 +7,9 @@ const api=async(u,o)=>{const r=await fetch(u,o);const j=await r.json().catch(()=
 let me,eps=[],playing=null;
 async function load(){me=await api('/api/me');if(me.name)eps=await api('/api/episodes');render()}
 function render(){
-  const out=[h('h1',{},'🎬 Mes vlogs')];
+  const out=[h('h1',{},'MES VLOGGS')];
   if(!me.name){
-    const n=h('input',{placeholder:'Ton prénom / nom',maxLength:40}),c=h('input',{placeholder:'Code d’accès'}),err=h('p',{className:'mut'});
+    const n=h('input',{placeholder:'t ki',maxLength:40}),c=h('input',{placeholder:'mdpp'}),err=h('p',{className:'mut'});
     out.push(h('div',{className:'card'},h('b',{},'Avant d’entrer'),h('p',{className:'mut'},'Dis-moi qui tu es.'),n,me.codeRequired?c:'',err,
       h('button',{onclick:async()=>{try{await api('/api/join',{method:'POST',body:JSON.stringify({name:n.value,code:c.value})});load()}catch(e){err.textContent=e.message}}},'Entrer')));
   }else{
